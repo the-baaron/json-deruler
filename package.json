@@ -1,0 +1,39 @@
+{
+  "name": "json-deruler",
+  "version": "1.0.0",
+  "description": "Strip, flatten, and liberate JSON. No more rules.",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc && tsc -p tsconfig.esm.json && mv dist/esm/index.js dist/index.mjs && rm -rf dist/esm",
+    "test": "node --test dist/index.test.js",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "json",
+    "flatten",
+    "schema",
+    "scrub",
+    "sanitize",
+    "transform"
+  ],
+  "author": "the-baaron",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "typescript": "^5.4.0"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ]
+}
